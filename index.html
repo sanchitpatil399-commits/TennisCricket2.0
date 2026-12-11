@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TennisCricket2.0</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-card: #101726;
+      --bg-card-inner: #161f33;
+      --bg-input: #0b111e;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(16, 185, 129, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-green: #10b981;
+      --accent-green-dark: #059669;
+      --accent-gold: #fbbf24;
+      --accent-blue: #3b82f6;
+      --accent-red: #ef4444;
+      --accent-red-dark: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.16), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.1), transparent 45%);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 16px 14px 36px;
+      text-align: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body > h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 6px 0 18px;
+      background: linear-gradient(135deg, #ffffff 30%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22, 31, 51, 0.85) 0%, rgba(16, 23, 38, 0.96) 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      padding: 18px 16px;
+      margin: 0 auto 14px;
+      max-width: 520px;
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    h2, h3, h4 {
+      margin-top: 0;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin: 10px 0 6px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      margin: 18px 0;
+    }
+
+    input, select {
+      width: 100%;
+      max-width: 340px;
+      padding: 12px 14px;
+      margin: 6px auto;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      font-size: 15px;
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+
+    input::placeholder {
+      color: #64748b;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    button {
+      padding: 12px 18px;
+      margin: 6px 4px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-dark) 100%);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.38);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #home-page button:nth-of-type(2) {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    #home-page button.btn-stats {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+    }
+
+    #home-page button.btn-create {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #0b111e;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      box-shadow: none;
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-dark) 100%);
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-red:hover {
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.42);
+    }
+
+    /* Player Stats Tabs & Grid */
+    .player-profile-banner {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16), transparent 70%), var(--bg-card-inner);
+      border: 1px solid var(--border-accent);
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin: 14px 0 12px;
+    }
+
+    .player-profile-name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .player-profile-sub {
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin: 4px 0 0;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .stats-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .stats-tab-btn {
+      margin: 0;
+      padding: 10px 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      box-shadow: none;
+    }
+
+    .stats-tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: none;
+    }
+
+    .stats-tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .stat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      text-align: left;
+    }
+
+    .stat-tile {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-tile.highlight {
+      border-color: rgba(16, 185, 129, 0.32);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, rgba(22, 31, 51, 0.95) 100%);
+    }
+
+    .stat-tile-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-secondary);
+    }
+
+    .stat-tile-value {
+      display: block;
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 3px;
+    }
+
+    .stat-tile.highlight .stat-tile-value {
+      color: #34d399;
+    }
+
+    #match-screen > .card:first-child {
+      border-color: var(--border-accent);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.15), transparent 65%),
+        linear-gradient(180deg, #131d31 0%, #0d1424 100%);
+      padding: 20px 16px;
+    }
+
+    #display-match-code {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 4px 0 10px;
+    }
+
+    #match-teams-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 4px 0 6px;
+      color: #ffffff;
+    }
+
+    #innings-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-green) !important;
+      margin: 0 0 10px;
+    }
+
+    #score-display {
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 6px 0 12px;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    #match-screen > .card:first-child h3:last-child {
+      display: inline-block;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #overs-display, #target-display {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .predictor-card {
+      border-color: rgba(59, 130, 246, 0.28);
+      padding: 15px 16px;
+    }
+
+    .predictor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .predictor-badge {
+      font-size: 0.72rem;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .predictor-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pred-team {
+      display: flex;
+      flex-direction: column;
+      max-width: 48%;
+    }
+
+    .pred-team.team-a {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .pred-team.team-b {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .pred-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .pred-pct {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .pred-pct.a {
+      color: #34d399;
+    }
+
+    .pred-pct.b {
+      color: #60a5fa;
+    }
+
+    .predictor-bar {
+      width: 100%;
+      height: 11px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .predictor-fill-a {
+      height: 100%;
+      background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+      transition: width 0.35s ease;
+    }
+
+    .predictor-fill-b {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+      transition: width 0.35s ease;
+    }
+
+    .predictor-subtext {
+      margin: 8px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-note {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      padding: 10px 6px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 6px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      background-color: rgba(7, 11, 20, 0.75);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 10px 6px;
+      text-align: center;
+      color: #e2e8f0;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      padding-left: 10px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    td b {
+      color: #ffffff;
+      font-size: 0.96rem;
+    }
+
+    .role-tag {
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 0.8em;
+    }
+
+    .how-out {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 0.78em;
+      margin-top: 2px;
+    }
+
+    #controls {
+      border-color: rgba(59, 130, 246, 0.25);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    #controls br {
+      display: none;
+    }
+
+    #controls.hidden {
+      display: none;
+    }
+
+    #controls h3 {
+      grid-column: 1 / -1;
+      margin-bottom: 4px;
+    }
+
+    #controls button {
+      margin: 0;
+      padding: 14px 8px;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      background: #1a243b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    #controls button:hover {
+      background: #23304e;
+    }
+
+    #controls button:nth-of-type(5) {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+
+    #controls button:nth-of-type(6) {
+      background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-dark) 100%);
+      border-color: rgba(110, 231, 183, 0.4);
+    }
+
+    #controls button.btn-red {
+      grid-column: span 1;
+      background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-dark) 100%);
+      font-size: 0.95rem;
+    }
+
+    #controls button:last-of-type {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #070b14;
+      font-size: 0.95rem;
+    }
+
+    #match-over-page .card {
+      background: var(--bg-card-inner) !important;
+      border: 1px solid var(--border-subtle);
+      box-shadow: none;
+      margin-bottom: 12px;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #34d399;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 1.2px;
+    }
+
+    .pulsing-dot {
+      width: 9px;
+      height: 9px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 9px rgba(16, 185, 129, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+</head>
+<body>
+
+  <h1>🏏 TennisCricket2.0</h1>
+
+  <!-- HOME PAGE -->
+  <div id="home-page" class="card">
+    <h3>Enter Match Code</h3>
+    <input type="text" id="match-code-input" placeholder="e.g. MATCH123">
+    <br>
+    <button onclick="joinMatch('scorer')">Start Scoring</button>
+    <button onclick="joinMatch('viewer')">Watch Live</button>
+    <hr>
+    <button class="btn-stats" onclick="openPlayerStats()">View Player Stats</button>
+    <button class="btn-create" onclick="showSetup()">Create New Match</button>
+  </div>
+
+  <!-- PLAYER STATS PAGE -->
+  <div id="player-stats-page" class="card hidden">
+    <h3>Search Player Stats</h3>
+    <input type="text" id="player-search-input" placeholder="Enter player name..." onkeydown="if(event.key==='Enter') searchSinglePlayerStats()">
+    <br>
+    <button onclick="searchSinglePlayerStats()">Search</button>
+    <button class="btn-secondary" onclick="backToHome()">Back to Home</button>
+
+    <p class="predictor-subtext" id="player-stats-status"></p>
+
+    <!-- RESULT CONTAINER (HIDDEN UNTIL PLAYER IS SEARCHED & FOUND) -->
+    <div id="player-stats-result" class="hidden">
+      <div class="player-profile-banner">
+        <h2 class="player-profile-name" id="searched-player-name">Player Name</h2>
+        <p class="player-profile-sub" id="searched-player-matches">0 Matches Played</p>
+      </div>
+
+      <!-- 3 TABS: BATTING / BOWLING / FIELDING -->
+      <div class="stats-tabs">
+        <button type="button" class="stats-tab-btn active" id="tab-btn-batting" onclick="switchStatsTab('batting')">Batting</button>
+        <button type="button" class="stats-tab-btn" id="tab-btn-bowling" onclick="switchStatsTab('bowling')">Bowling</button>
+        <button type="button" class="stats-tab-btn" id="tab-btn-fielding" onclick="switchStatsTab('fielding')">Fielding</button>
+      </div>
+
+      <!-- TAB 1: BATTING -->
+      <div id="tab-panel-batting" class="stat-cards-grid">
+        <div class="stat-tile">
+          <span class="stat-tile-label">Matches</span>
+          <span class="stat-tile-value" id="bat-stat-matches">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Innings</span>
+          <span class="stat-tile-value" id="bat-stat-innings">0</span>
+        </div>
+        <div class="stat-tile highlight">
+          <span class="stat-tile-label">Runs</span>
+          <span class="stat-tile-value" id="bat-stat-runs">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Balls</span>
+          <span class="stat-tile-value" id="bat-stat-balls">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">4s</span>
+          <span class="stat-tile-value" id="bat-stat-fours">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">6s</span>
+          <span class="stat-tile-value" id="bat-stat-sixes">0</span>
+        </div>
+        <div class="stat-tile highlight">
+          <span class="stat-tile-label">Strike Rate</span>
+          <span class="stat-tile-value" id="bat-stat-sr">0.0</span>
+        </div>
+        <div class="stat-tile highlight">
+          <span class="stat-tile-label">Average</span>
+          <span class="stat-tile-value" id="bat-stat-avg">0.0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">50s</span>
+          <span class="stat-tile-value" id="bat-stat-fifties">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">100s</span>
+          <span class="stat-tile-value" id="bat-stat-hundreds">0</span>
+        </div>
+      </div>
+
+      <!-- TAB 2: BOWLING -->
+      <div id="tab-panel-bowling" class="stat-cards-grid hidden">
+        <div class="stat-tile">
+          <span class="stat-tile-label">Matches</span>
+          <span class="stat-tile-value" id="bowl-stat-matches">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Innings</span>
+          <span class="stat-tile-value" id="bowl-stat-innings">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Overs</span>
+          <span class="stat-tile-value" id="bowl-stat-overs">0.0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Maidens</span>
+          <span class="stat-tile-value" id="bowl-stat-maidens">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Runs</span>
+          <span class="stat-tile-value" id="bowl-stat-runs">0</span>
+        </div>
+        <div class="stat-tile highlight">
+          <span class="stat-tile-label">Wickets</span>
+          <span class="stat-tile-value" id="bowl-stat-wickets">0</span>
+        </div>
+        <div class="stat-tile highlight">
+          <span class="stat-tile-label">Economy</span>
+          <span class="stat-tile-value" id="bowl-stat-econ">0.0</span>
+        </div>
+        <div class="stat-tile highlight">
+          <span class="stat-tile-label">Average</span>
+          <span class="stat-tile-value" id="bowl-stat-avg">-</span>
+        </div>
+      </div>
+
+      <!-- TAB 3: FIELDING -->
+      <div id="tab-panel-fielding" class="stat-cards-grid hidden">
+        <div class="stat-tile">
+          <span class="stat-tile-label">Matches</span>
+          <span class="stat-tile-value" id="field-stat-matches">0</span>
+        </div>
+        <div class="stat-tile highlight">
+          <span class="stat-tile-label">Catches</span>
+          <span class="stat-tile-value" id="field-stat-catches">0</span>
+        </div>
+        <div class="stat-tile highlight">
+          <span class="stat-tile-label">Stumpings</span>
+          <span class="stat-tile-value" id="field-stat-stumpings">0</span>
+        </div>
+        <div class="stat-tile highlight">
+          <span class="stat-tile-label">Run Outs</span>
+          <span class="stat-tile-value" id="field-stat-runouts">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETUP WIZARD PAGE -->
+  <div id="setup-page" class="card hidden">
+    <h3>Match Setup</h3>
+    
+    <div id="step-1">
+      <h4>Match Code & Overs</h4>
+      <input type="text" id="setup-code" placeholder="Enter Match Code (e.g. MATCH123)"><br>
+      <input type="number" id="setup-overs" placeholder="Overs per Innings (e.g. 10)"><br>
+      <button onclick="setupStep2()">Next: Teams</button>
+    </div>
+
+    <div id="step-2" class="hidden">
+      <h4>Team Details</h4>
+      <input type="text" id="team1-name" placeholder="Team 1 Name"><br>
+      <input type="text" id="team1-captain" placeholder="Team 1 Captain Name"><br>
+      <input type="text" id="team1-keeper" placeholder="Team 1 Wicketkeeper Name"><br>
+      <hr>
+      <input type="text" id="team2-name" placeholder="Team 2 Name"><br>
+      <input type="text" id="team2-captain" placeholder="Team 2 Captain Name"><br>
+      <input type="text" id="team2-keeper" placeholder="Team 2 Wicketkeeper Name"><br>
+      <button onclick="setupStep3()">Next: Toss</button>
+    </div>
+
+    <div id="step-3" class="hidden">
+      <h4>Toss & Decision</h4>
+      <p>Who won the toss?</p>
+      <select id="toss-winner">
+        <option value="" id="opt-team1">Team 1</option>
+        <option value="" id="opt-team2">Team 2</option>
+      </select>
+      <p>Elected to:</p>
+      <select id="toss-decision">
+        <option value="bat">Bat First</option>
+        <option value="bowl">Bowl First</option>
+      </select>
+      <br><br>
+      <button onclick="setupStep4()">Next: Opening Players</button>
+    </div>
+
+    <div id="step-4" class="hidden">
+      <h4>Opening Players & Bowler</h4>
+      <input type="text" id="striker-name" placeholder="Striker Name"><br>
+      <input type="text" id="non-striker-name" placeholder="Non-Striker Name"><br>
+      <input type="text" id="opening-bowler" placeholder="Opening Bowler Name"><br><br>
+      <button onclick="finalizeAndStart()">Start Match 🚀</button>
+    </div>
+  </div>
+
+  <!-- INNINGS BREAK PAGE -->
+  <div id="innings-break-page" class="card hidden">
+    <h2 style="color: #fbbf24;">Innings Break! 🛑</h2>
+    <h3 id="break-summary">Team 1 scored X / X</h3>
+    <p>Set up the opening players for the 2nd Innings:</p>
+    <input type="text" id="inng2-striker" placeholder="2nd Innings Striker"><br>
+    <input type="text" id="inng2-nonstriker" placeholder="2nd Innings Non-Striker"><br>
+    <input type="text" id="inng2-bowler" placeholder="2nd Innings Opening Bowler"><br><br>
+    <button onclick="startSecondInnings()">Start 2nd Innings 🚀</button>
+  </div>
+
+  <!-- MATCH OVER / PROFESSIONAL SCORECARD PAGE -->
+  <div id="match-over-page" class="card hidden">
+    <h2 style="color: #10b981;">Match Concluded! 🏆</h2>
+    <h3 id="match-result-text" style="font-size: 1.35rem; margin: 12px 0; color: #fbbf24;"></h3>
+    <p id="final-predictor-note" class="predictor-subtext" style="margin-bottom: 12px;"></p>
+    
+    <hr>
+
+    <div class="card">
+      <h3 id="summary-inng1-title" style="color: #10b981;">1st Innings Scorecard</h3>
+      <h4 id="summary-inng1-score">0 / 0</h4>
+      
+      <h4>Batting</h4>
+      <table>
+        <thead>
+          <tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
+        </thead>
+        <tbody id="summary-inng1-batting"></tbody>
+      </table>
+
+      <h4 style="margin-top: 16px;">Bowling</h4>
+      <table>
+        <thead>
+          <tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th></tr>
+        </thead>
+        <tbody id="summary-inng1-bowling"></tbody>
+      </table>
+
+      <h4 style="margin-top: 16px;">Fielding</h4>
+      <table>
+        <thead>
+          <tr><th>Fielder</th><th>C</th><th>RO</th><th>ST</th></tr>
+        </thead>
+        <tbody id="summary-inng1-fielding"></tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top: 16px;">
+      <h3 id="summary-inng2-title" style="color: #10b981;">2nd Innings Scorecard</h3>
+      <h4 id="summary-inng2-score">0 / 0</h4>
+      
+      <h4>Batting</h4>
+      <table>
+        <thead>
+          <tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
+        </thead>
+        <tbody id="summary-inng2-batting"></tbody>
+      </table>
+
+      <h4 style="margin-top: 16px;">Bowling</h4>
+      <table>
+        <thead>
+          <tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th></tr>
+        </thead>
+        <tbody id="summary-inng2-bowling"></tbody>
+      </table>
+
+      <h4 style="margin-top: 16px;">Fielding</h4>
+      <table>
+        <thead>
+          <tr><th>Fielder</th><th>C</th><th>RO</th><th>ST</th></tr>
+        </thead>
+        <tbody id="summary-inng2-fielding"></tbody>
+      </table>
+    </div>
+
+    <br>
+    <button onclick="location.reload()">Back to Home</button>
+  </div>
+
+  <!-- MAIN MATCH SCREEN -->
+  <div id="match-screen" class="hidden">
+    
+    <div class="card">
+      <div class="live-indicator">
+        <div class="pulsing-dot"></div> LIVE MATCH
+      </div>
+      <br>
+      <h2 id="display-match-code">Match Code: ---</h2>
+      <h3 id="match-teams-title">Team 1 vs Team 2</h3>
+      <h4 id="innings-title" style="color: #10b981;">1st Innings</h4>
+      <h1 id="score-display">0 / 0</h1>
+      <h3>Overs: <span id="overs-display">0.0</span> &nbsp;|&nbsp; Target: <span id="target-display">None</span></h3>
+    </div>
+
+    <!-- WIN PREDICTOR CARD -->
+    <div class="card predictor-card">
+      <div class="predictor-header">
+        <span>Win Predictor</span>
+        <span class="predictor-badge" id="predictor-phase">LIVE</span>
+      </div>
+      <div class="predictor-labels">
+        <div class="pred-team team-a">
+          <span class="pred-name" id="pred-team1-name">Team 1</span>
+          <span class="pred-pct a" id="pred-team1-pct">50%</span>
+        </div>
+        <div class="pred-team team-b">
+          <span class="pred-name" id="pred-team2-name">Team 2</span>
+          <span class="pred-pct b" id="pred-team2-pct">50%</span>
+        </div>
+      </div>
+      <div class="predictor-bar">
+        <div class="predictor-fill-a" id="pred-bar-1" style="width: 50%;"></div>
+        <div class="predictor-fill-b" id="pred-bar-2" style="width: 50%;"></div>
+      </div>
+      <p class="predictor-subtext" id="predictor-detail">Updates automatically after every ball</p>
+    </div>
+
+    <!-- BATTING SCORECARD -->
+    <div class="card">
+      <h3>Batting</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Batter</th>
+            <th>R</th>
+            <th>B</th>
+            <th>4s</th>
+            <th>6s</th>
+            <th>SR</th>
+          </tr>
+        </thead>
+        <tbody id="batting-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- BOWLING SCORECARD -->
+    <div class="card">
+      <h3>Bowling</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Bowler</th>
+            <th>O</th>
+            <th>M</th>
+            <th>R</th>
+            <th>W</th>
+            <th>Econ</th>
+          </tr>
+        </thead>
+        <tbody id="bowling-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- FIELDING SCORECARD -->
+    <div class="card">
+      <h3>Fielding</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Fielder</th>
+            <th>C</th>
+            <th>RO</th>
+            <th>ST</th>
+          </tr>
+        </thead>
+        <tbody id="fielding-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- SCORING CONTROLS -->
+    <div id="controls" class="card hidden">
+      <h3>Controls</h3>
+      <button onclick="addRuns(0)">0</button>
+      <button onclick="addRuns(1)">1</button>
+      <button onclick="addRuns(2)">2</button>
+      <button onclick="addRuns(3)">3</button>
+      <button onclick="addRuns(4)">4</button>
+      <button onclick="addRuns(6)">6</button>
+      <br>
+      <button class="btn-red" onclick="addWicketPrompt()">Wicket</button>
+      <button onclick="addExtra()">Wide / No Ball</button>
+    </div>
+
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      databaseURL: "https://cricketscorer-7db3c-default-rtdb.asia-southeast1.firebasedatabase.app"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.database();
+
+    let matchCode = "";
+    let isScorer = false;
+    let matchData = {
+      runs: 0,
+      wickets: 0,
+      balls: 0,
+      maxOvers: 10,
+      innings: 1,
+      target: null,
+      strikerIdx: 0,
+      team1: { name: "Team 1", captain: "", keeper: "" },
+      team2: { name: "Team 2", captain: "", keeper: "" },
+      batters: [],
+      bowlers: [],
+      fielders: [],
+      bowlerIdx: 0,
+      matchEnded: false,
+      resultText: "",
+      inng1Data: null
+    };
+
+    function sanitizeCode(raw) {
+      return raw.trim().toUpperCase().replace(/[.#$[\]/]/g, "");
+    }
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function backToHome() {
+      document.getElementById("player-stats-page").classList.add("hidden");
+      document.getElementById("setup-page").classList.add("hidden");
+      document.getElementById("match-screen").classList.add("hidden");
+      document.getElementById("match-over-page").classList.add("hidden");
+      document.getElementById("innings-break-page").classList.add("hidden");
+      document.getElementById("home-page").classList.remove("hidden");
+    }
+
+    function openPlayerStats() {
+      document.getElementById("home-page").classList.add("hidden");
+      document.getElementById("setup-page").classList.add("hidden");
+      document.getElementById("match-screen").classList.add("hidden");
+      document.getElementById("match-over-page").classList.add("hidden");
+      document.getElementById("innings-break-page").classList.add("hidden");
+      document.getElementById("player-stats-page").classList.remove("hidden");
+
+      document.getElementById("player-search-input").value = "";
+      document.getElementById("player-stats-status").innerText = "";
+      document.getElementById("player-stats-result").classList.add("hidden");
+      switchStatsTab("batting");
+      setTimeout(() => document.getElementById("player-search-input").focus(), 50);
+    }
+
+    function switchStatsTab(tabName) {
+      ["batting", "bowling", "fielding"].forEach(name => {
+        const btn = document.getElementById("tab-btn-" + name);
+        const panel = document.getElementById("tab-panel-" + name);
+        if (name === tabName) {
+          btn.classList.add("active");
+          panel.classList.remove("hidden");
+        } else {
+          btn.classList.remove("active");
+          panel.classList.add("hidden");
+        }
+      });
+    }
+
+    function searchSinglePlayerStats() {
+      const queryRaw = (document.getElementById("player-search-input").value || "").trim();
+      const statusEl = document.getElementById("player-stats-status");
+      const resultEl = document.getElementById("player-stats-result");
+
+      if (!queryRaw) {
+        statusEl.innerText = "Please enter a player name first.";
+        resultEl.classList.add("hidden");
+        return;
+      }
+
+      const targetKey = queryRaw.toLowerCase();
+      statusEl.innerText = "Searching player records...";
+      resultEl.classList.add("hidden");
+
+      db.ref("matches").once("value", (snapshot) => {
+        let displayName = queryRaw;
+        const matchSet = new Set();
+
+        const bat = {
+          innings: 0,
+          runs: 0,
+          balls: 0,
+          fours: 0,
+          sixes: 0,
+          outs: 0,
+          fifties: 0,
+          hundreds: 0
+        };
+
+        const bowl = {
+          innings: 0,
+          balls: 0,
+          maidens: 0,
+          runs: 0,
+          wickets: 0
+        };
+
+        const field = {
+          catches: 0,
+          stumpings: 0,
+          runOuts: 0
+        };
+
+        snapshot.forEach((childSnap) => {
+          const mKey = childSnap.key;
+          const m = childSnap.val();
+          if (!m || typeof m !== "object") return;
+
+          let playedInThisMatch = false;
+
+          const allBatters = [
+            ...(Array.isArray(m.batters) ? m.batters : []),
+            ...(m.inng1Data && Array.isArray(m.inng1Data.batters) ? m.inng1Data.batters : [])
+          ];
+          allBatters.forEach(b => {
+            if (b && b.name && b.name.trim().toLowerCase() === targetKey) {
+              displayName = b.name.trim();
+              playedInThisMatch = true;
+              const r = Number(b.runs) || 0;
+              const bl = Number(b.balls) || 0;
+              if (bl > 0 || r > 0 || b.out) {
+                bat.innings += 1;
+              }
+              bat.runs += r;
+              bat.balls += bl;
+              bat.fours += Number(b.fours) || 0;
+              bat.sixes += Number(b.sixes) || 0;
+              if (b.out) bat.outs += 1;
+              if (r >= 100) {
+                bat.hundreds += 1;
+              } else if (r >= 50) {
+                bat.fifties += 1;
+              }
+            }
+          });
+
+          const allBowlers = [
+            ...(Array.isArray(m.bowlers) ? m.bowlers : []),
+            ...(m.inng1Data && Array.isArray(m.inng1Data.bowlers) ? m.inng1Data.bowlers : [])
+          ];
+          allBowlers.forEach(bw => {
+            if (bw && bw.name && bw.name.trim().toLowerCase() === targetKey) {
+              displayName = bw.name.trim();
+              playedInThisMatch = true;
+              const bl = Number(bw.balls) || 0;
+              const r = Number(bw.runs) || 0;
+              const w = Number(bw.wickets) || 0;
+              if (bl > 0 || r > 0 || w > 0) {
+                bowl.innings += 1;
+              }
+              bowl.balls += bl;
+              bowl.maidens += Number(bw.maidens) || 0;
+              bowl.runs += r;
+              bowl.wickets += w;
+            }
+          });
+
+          const allFielders = [
+            ...(Array.isArray(m.fielders) ? m.fielders : []),
+            ...(m.inng1Data && Array.isArray(m.inng1Data.fielders) ? m.inng1Data.fielders : [])
+          ];
+          allFielders.forEach(f => {
+            if (f && f.name && f.name.trim().toLowerCase() === targetKey) {
+              displayName = f.name.trim();
+              playedInThisMatch = true;
+              field.catches += Number(f.catches) || 0;
+              field.stumpings += Number(f.stumpings) || 0;
+              field.runOuts += Number(f.runOuts) || 0;
+            }
+          });
+
+          if (playedInThisMatch) {
+            matchSet.add(mKey);
+          }
+        });
+
+        const totalMatches = matchSet.size;
+        if (totalMatches === 0) {
+          statusEl.innerText = `No stats found for "${queryRaw}". Check spelling and try again.`;
+          resultEl.classList.add("hidden");
+          return;
+        }
+
+        statusEl.innerText = "";
+        document.getElementById("searched-player-name").innerText = displayName;
+        document.getElementById("searched-player-matches").innerText = `${totalMatches} Match${totalMatches === 1 ? "" : "es"} Played`;
+
+        const batSR = bat.balls > 0 ? ((bat.runs / bat.balls) * 100).toFixed(1) : "0.0";
+        const batAvg = bat.outs > 0 ? (bat.runs / bat.outs).toFixed(2) : (bat.innings > 0 ? bat.runs.toFixed(2) + "*" : "0.00");
+        document.getElementById("bat-stat-matches").innerText = totalMatches;
+        document.getElementById("bat-stat-innings").innerText = bat.innings;
+        document.getElementById("bat-stat-runs").innerText = bat.runs;
+        document.getElementById("bat-stat-balls").innerText = bat.balls;
+        document.getElementById("bat-stat-fours").innerText = bat.fours;
+        document.getElementById("bat-stat-sixes").innerText = bat.sixes;
+        document.getElementById("bat-stat-sr").innerText = batSR;
+        document.getElementById("bat-stat-avg").innerText = batAvg;
+        document.getElementById("bat-stat-fifties").innerText = bat.fifties;
+        document.getElementById("bat-stat-hundreds").innerText = bat.hundreds;
+
+        const bowlEcon = bowl.balls > 0 ? (bowl.runs / (bowl.balls / 6)).toFixed(2) : "0.00";
+        const bowlAvg = bowl.wickets > 0 ? (bowl.runs / bowl.wickets).toFixed(2) : "-";
+        document.getElementById("bowl-stat-matches").innerText = totalMatches;
+        document.getElementById("bowl-stat-innings").innerText = bowl.innings;
+        document.getElementById("bowl-stat-overs").innerText = getOvers(bowl.balls);
+        document.getElementById("bowl-stat-maidens").innerText = bowl.maidens;
+        document.getElementById("bowl-stat-runs").innerText = bowl.runs;
+        document.getElementById("bowl-stat-wickets").innerText = bowl.wickets;
+        document.getElementById("bowl-stat-econ").innerText = bowlEcon;
+        document.getElementById("bowl-stat-avg").innerText = bowlAvg;
+
+        document.getElementById("field-stat-matches").innerText = totalMatches;
+        document.getElementById("field-stat-catches").innerText = field.catches;
+        document.getElementById("field-stat-stumpings").innerText = field.stumpings;
+        document.getElementById("field-stat-runouts").innerText = field.runOuts;
+
+        switchStatsTab("batting");
+        resultEl.classList.remove("hidden");
+      }, (err) => {
+        statusEl.innerText = "Could not load player stats: " + err.message;
+        resultEl.classList.add("hidden");
+      });
+    }
+
+    function recordFielderStat(fielderName, statKey) {
+      const cleanName = (fielderName || "").trim();
+      if (!cleanName) return;
+      if (!Array.isArray(matchData.fielders)) {
+        matchData.fielders = [];
+      }
+      let idx = matchData.fielders.findIndex(f => f.name.toLowerCase() === cleanName.toLowerCase());
+      if (idx === -1) {
+        matchData.fielders.push({
+          name: cleanName,
+          catches: 0,
+          runOuts: 0,
+          stumpings: 0
+        });
+        idx = matchData.fielders.length - 1;
+      }
+      matchData.fielders[idx][statKey] = (matchData.fielders[idx][statKey] || 0) + 1;
+    }
+
+    function buildFieldingRows(fieldersList, fieldingTeam) {
+      const list = Array.isArray(fieldersList) ? fieldersList : [];
+      if (!list.length) {
+        return `<tr><td colspan="4" class="empty-note">No fielding dismissals recorded yet</td></tr>`;
+      }
+      return list.map(f => {
+        const nameFormatted = formatPlayerName(f.name, fieldingTeam);
+        return `<tr>
+          <td>${nameFormatted}</td>
+          <td><b>${f.catches || 0}</b></td>
+          <td><b>${f.runOuts || 0}</b></td>
+          <td><b>${f.stumpings || 0}</b></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function calculateWinProbability() {
+      const t1Name = matchData.team1.name || "Team 1";
+      const t2Name = matchData.team2.name || "Team 2";
+      const maxBalls = Math.max(6, (parseInt(matchData.maxOvers, 10) || 10) * 6);
+      const runs = matchData.runs || 0;
+      const wickets = clamp(matchData.wickets || 0, 0, 10);
+      const balls = clamp(matchData.balls || 0, 0, maxBalls);
+      const ballsRemaining = Math.max(0, maxBalls - balls);
+      const wicketsRemaining = Math.max(0, 10 - wickets);
+
+      if (matchData.matchEnded) {
+        const res = (matchData.resultText || "").toLowerCase();
+        if (res.includes("tied")) {
+          return {
+            team1Name: t1Name, team2Name: t2Name,
+            team1Pct: 50, team2Pct: 50,
+            phase: "FINAL", detail: "Match finished level"
+          };
+        }
+        if (res.includes(t2Name.toLowerCase())) {
+          return {
+            team1Name: t1Name, team2Name: t2Name,
+            team1Pct: 0, team2Pct: 100,
+            phase: "FINAL", detail: `${t2Name} won the match`
+          };
+        }
+        return {
+          team1Name: t1Name, team2Name: t2Name,
+          team1Pct: 100, team2Pct: 0,
+          phase: "FINAL", detail: `${t1Name} won the match`
+        };
+      }
+
+      if (matchData.innings === 1) {
+        const parRate = 7.5;
+        const parTotal = Math.max(12, Math.round(matchData.maxOvers * parRate));
+        const currentRR = balls > 0 ? (runs / balls) * 6 : parRate;
+        const wicketPenalty = Math.max(0.45, 1 - (wickets * 0.075));
+        const projectedTotal = balls === 0
+          ? parTotal
+          : runs + ((currentRR * wicketPenalty) * (ballsRemaining / 6));
+
+        const projectionEdge = (projectedTotal - parTotal) / Math.max(16, parTotal * 0.25);
+        const wicketEdge = (5 - wickets) * 0.14;
+        const scoreIndex = projectionEdge + wicketEdge;
+
+        const t1Prob = 1 / (1 + Math.exp(-1.6 * scoreIndex));
+        const t1Pct = Math.round(clamp(t1Prob * 100, 8, 92));
+        const t2Pct = 100 - t1Pct;
+
+        return {
+          team1Name: t1Name,
+          team2Name: t2Name,
+          team1Pct: t1Pct,
+          team2Pct: t2Pct,
+          phase: "INN 1 • BALL " + balls + "/" + maxBalls,
+          detail: `${t1Name} projected ~${Math.round(projectedTotal)} • ${ballsRemaining} balls & ${wicketsRemaining} wkts left`
+        };
+      }
+
+      const target = matchData.target || (runs + 1);
+      const runsNeeded = Math.max(0, target - runs);
+
+      if (runsNeeded <= 0) {
+        return {
+          team1Name: t1Name, team2Name: t2Name,
+          team1Pct: 0, team2Pct: 100,
+          phase: "TARGET REACHED",
+          detail: `${t2Name} reached target`
+        };
+      }
+
+      if (ballsRemaining === 0 || wicketsRemaining === 0) {
+        return {
+          team1Name: t1Name, team2Name: t2Name,
+          team1Pct: 100, team2Pct: 0,
+          phase: "INN 2 END",
+          detail: `${runsNeeded} runs needed with 0 resources left`
+        };
+      }
+
+      const rrr = (runsNeeded / ballsRemaining) * 6;
+      const parRRR = 7.5;
+      const paceEdge = (parRRR - rrr) / 3.5;
+      const wicketEdge2 = (wicketsRemaining - 4.5) / 3.5;
+      const chaseIndex = (paceEdge * 1.35) + (wicketEdge2 * 1.15);
+
+      const t2Prob = 1 / (1 + Math.exp(-1.6 * chaseIndex));
+      const t2Pct = Math.round(clamp(t2Prob * 100, 4, 96));
+      const t1Pct = 100 - t2Pct;
+
+      return {
+        team1Name: t1Name,
+        team2Name: t2Name,
+        team1Pct: t1Pct,
+        team2Pct: t2Pct,
+        phase: "INN 2 • BALL " + balls + "/" + maxBalls,
+        detail: `${t2Name} need ${runsNeeded} in ${ballsRemaining} balls (RRR ${rrr.toFixed(1)}) • ${wicketsRemaining} wkts left`
+      };
+    }
+
+    function updateWinPredictorUI() {
+      const pred = calculateWinProbability();
+
+      const n1 = document.getElementById("pred-team1-name");
+      const n2 = document.getElementById("pred-team2-name");
+      const p1 = document.getElementById("pred-team1-pct");
+      const p2 = document.getElementById("pred-team2-pct");
+      const b1 = document.getElementById("pred-bar-1");
+      const b2 = document.getElementById("pred-bar-2");
+      const phase = document.getElementById("predictor-phase");
+      const detail = document.getElementById("predictor-detail");
+      const finalNote = document.getElementById("final-predictor-note");
+
+      if (n1) n1.innerText = pred.team1Name;
+      if (n2) n2.innerText = pred.team2Name;
+      if (p1) p1.innerText = pred.team1Pct + "%";
+      if (p2) p2.innerText = pred.team2Pct + "%";
+      if (b1) b1.style.width = pred.team1Pct + "%";
+      if (b2) b2.style.width = pred.team2Pct + "%";
+      if (phase) phase.innerText = pred.phase;
+      if (detail) detail.innerText = pred.detail;
+      if (finalNote) {
+        finalNote.innerText = `Final Win Split — ${pred.team1Name}: ${pred.team1Pct}% | ${pred.team2Name}: ${pred.team2Pct}%`;
+      }
+    }
+
+    function showSetup() {
+      document.getElementById("home-page").classList.add("hidden");
+      document.getElementById("player-stats-page").classList.add("hidden");
+      document.getElementById("setup-page").classList.remove("hidden");
+    }
+
+    function setupStep2() {
+      const code = sanitizeCode(document.getElementById("setup-code").value);
+      const overs = parseInt(document.getElementById("setup-overs").value, 10);
+      if (!code || !overs || overs < 1) {
+        alert("Please enter a valid match code and overs!");
+        return;
+      }
+      document.getElementById("setup-code").value = code;
+      matchCode = code;
+      matchData.maxOvers = overs;
+      document.getElementById("step-1").classList.add("hidden");
+      document.getElementById("step-2").classList.remove("hidden");
+    }
+
+    function setupStep3() {
+      matchData.team1.name = document.getElementById("team1-name").value.trim() || "Team 1";
+      matchData.team1.captain = document.getElementById("team1-captain").value.trim();
+      matchData.team1.keeper = document.getElementById("team1-keeper").value.trim();
+
+      matchData.team2.name = document.getElementById("team2-name").value.trim() || "Team 2";
+      matchData.team2.captain = document.getElementById("team2-captain").value.trim();
+      matchData.team2.keeper = document.getElementById("team2-keeper").value.trim();
+
+      document.getElementById("opt-team1").innerText = matchData.team1.name;
+      document.getElementById("opt-team1").value = matchData.team1.name;
+      document.getElementById("opt-team2").innerText = matchData.team2.name;
+      document.getElementById("opt-team2").value = matchData.team2.name;
+
+      document.getElementById("step-2").classList.add("hidden");
+      document.getElementById("step-3").classList.remove("hidden");
+    }
+
+    function setupStep4() {
+      document.getElementById("step-3").classList.add("hidden");
+      document.getElementById("step-4").classList.remove("hidden");
+    }
+
+    function finalizeAndStart() {
+      if (!matchCode) {
+        matchCode = sanitizeCode(document.getElementById("setup-code").value) || "MATCH1";
+      }
+      const strikerName = document.getElementById("striker-name").value.trim() || "Batter 1";
+      const nonStrikerName = document.getElementById("non-striker-name").value.trim() || "Batter 2";
+      const bowlerName = document.getElementById("opening-bowler").value.trim() || "Bowler 1";
+
+      matchData.runs = 0;
+      matchData.wickets = 0;
+      matchData.balls = 0;
+      matchData.innings = 1;
+      matchData.target = null;
+      matchData.strikerIdx = 0;
+      matchData.bowlerIdx = 0;
+      matchData.matchEnded = false;
+      matchData.resultText = "";
+      matchData.inng1Data = null;
+      matchData.fielders = [];
+      matchData.batters = [
+        { name: strikerName, runs: 0, balls: 0, fours: 0, sixes: 0, out: false, howOut: "" },
+        { name: nonStrikerName, runs: 0, balls: 0, fours: 0, sixes: 0, out: false, howOut: "" }
+      ];
+      matchData.bowlers = [
+        { name: bowlerName, balls: 0, maidens: 0, runs: 0, wickets: 0 }
+      ];
+
+      db.ref("matches/" + matchCode).set(matchData)
+        .then(() => {
+          isScorer = true;
+          enterMatchScreen();
+        })
+        .catch((err) => {
+          alert("Failed to start match: " + err.message);
+        });
+    }
+
+    function joinMatch(mode) {
+      const input = sanitizeCode(document.getElementById("match-code-input").value);
+      if (!input) {
+        alert("Enter match code first!");
+        return;
+      }
+      document.getElementById("match-code-input").value = input;
+      matchCode = input;
+      isScorer = (mode === 'scorer');
+
+      db.ref("matches/" + matchCode).once("value", (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+          matchData = val;
+          if (!Array.isArray(matchData.fielders)) matchData.fielders = [];
+          enterMatchScreen();
+        } else {
+          alert("Match not found! Create a new match first.");
+        }
+      }, (err) => {
+        alert("Error loading match: " + err.message);
+      });
+    }
+
+    function enterMatchScreen() {
+      document.getElementById("home-page").classList.add("hidden");
+      document.getElementById("player-stats-page").classList.add("hidden");
+      document.getElementById("setup-page").classList.add("hidden");
+      document.getElementById("innings-break-page").classList.add("hidden");
+      document.getElementById("match-over-page").classList.add("hidden");
+      document.getElementById("match-screen").classList.remove("hidden");
+
+      document.getElementById("display-match-code").innerText = "Match Code: " + matchCode;
+      document.getElementById("match-teams-title").innerText = `${matchData.team1.name} vs ${matchData.team2.name}`;
+      updateWinPredictorUI();
+
+      db.ref("matches/" + matchCode).on("value", (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+          matchData = val;
+          if (!Array.isArray(matchData.fielders)) matchData.fielders = [];
+          checkMatchState();
+          if (!matchData.matchEnded) {
+            updateUI();
+          } else {
+            renderSummaryScorecard();
+          }
+        }
+      });
+    }
+
+    function checkMatchState() {
+      const maxBalls = matchData.maxOvers * 6;
+      const isAllOut = matchData.wickets >= 10;
+      const isOversOver = matchData.balls >= maxBalls;
+
+      if (matchData.matchEnded) {
+        if (isScorer) document.getElementById("controls").classList.add("hidden");
+        document.getElementById("match-screen").classList.add("hidden");
+        document.getElementById("innings-break-page").classList.add("hidden");
+        document.getElementById("match-over-page").classList.remove("hidden");
+        document.getElementById("match-result-text").innerText = matchData.resultText;
+        updateWinPredictorUI();
+        renderSummaryScorecard();
+        return;
+      }
+
+      if (matchData.innings === 1 && (isAllOut || isOversOver)) {
+        if (isScorer) {
+          document.getElementById("match-screen").classList.add("hidden");
+          document.getElementById("innings-break-page").classList.remove("hidden");
+          document.getElementById("break-summary").innerText = `1st Innings Ended: ${matchData.runs} / ${matchData.wickets}`;
+        }
+      } else if (matchData.innings === 2 && (isAllOut || isOversOver || (matchData.target && matchData.runs >= matchData.target))) {
+        let result = "";
+        if (matchData.runs >= matchData.target) {
+          result = `${matchData.team2.name} Won the Match! 🏆`;
+        } else if (matchData.runs === matchData.target - 1) {
+          result = `Match Tied! 🤝`;
+        } else {
+          let diff = (matchData.target - 1) - matchData.runs;
+          result = `${matchData.team1.name} Won by ${diff} runs! 🏆`;
+        }
+        
+        matchData.matchEnded = true;
+        matchData.resultText = result;
+        if (isScorer) save();
+      }
+    }
+
+    function startSecondInnings() {
+      const strikerName = document.getElementById("inng2-striker").value.trim() || "Batter 1";
+      const nonStrikerName = document.getElementById("inng2-nonstriker").value.trim() || "Batter 2";
+      const bowlerName = document.getElementById("inng2-bowler").value.trim() || "Bowler 1";
+
+      matchData.inng1Data = {
+        runs: matchData.runs,
+        wickets: matchData.wickets,
+        balls: matchData.balls,
+        batters: [...matchData.batters],
+        bowlers: [...matchData.bowlers],
+        fielders: [...(matchData.fielders || [])]
+      };
+
+      matchData.target = matchData.runs + 1;
+      matchData.runs = 0;
+      matchData.wickets = 0;
+      matchData.balls = 0;
+      matchData.innings = 2;
+      matchData.strikerIdx = 0;
+      matchData.bowlerIdx = 0;
+      matchData.fielders = [];
+      matchData.batters = [
+        { name: strikerName, runs: 0, balls: 0, fours: 0, sixes: 0, out: false, howOut: "" },
+        { name: nonStrikerName, runs: 0, balls: 0, fours: 0, sixes: 0, out: false, howOut: "" }
+      ];
+      matchData.bowlers = [
+        { name: bowlerName, balls: 0, maidens: 0, runs: 0, wickets: 0 }
+      ];
+
+      db.ref("matches/" + matchCode).set(matchData)
+        .then(() => {
+          document.getElementById("innings-break-page").classList.add("hidden");
+          document.getElementById("match-screen").classList.remove("hidden");
+          updateWinPredictorUI();
+        })
+        .catch((err) => {
+          alert("Failed to start 2nd innings: " + err.message);
+        });
+    }
+
+    function getSR(r, b) {
+      return b > 0 ? ((r / b) * 100).toFixed(1) : "0.0";
+    }
+
+    function getEcon(r, b) {
+      return b > 0 ? (r / (b / 6)).toFixed(1) : "0.0";
+    }
+
+    function getOvers(b) {
+      return Math.floor(b / 6) + "." + (b % 6);
+    }
+
+    function formatPlayerName(name, battingTeam) {
+      if (!name) return "";
+      let cleanName = name.trim();
+      let isCapt = (battingTeam && battingTeam.captain && cleanName.toLowerCase() === battingTeam.captain.toLowerCase());
+      let isWk = (battingTeam && battingTeam.keeper && cleanName.toLowerCase() === battingTeam.keeper.toLowerCase());
+
+      let roleBadge = "";
+      if (isCapt && isWk) {
+        roleBadge = ' <span class="role-tag">(c & wk)</span>';
+      } else if (isCapt) {
+        roleBadge = ' <span class="role-tag">(c)</span>';
+      } else if (isWk) {
+        roleBadge = ' <span class="role-tag">(wk)</span>';
+      }
+
+      return cleanName + roleBadge;
+    }
+
+    function updateUI() {
+      document.getElementById("innings-title").innerText = matchData.innings === 1 ? "1st Innings" : "2nd Innings (Chasing)";
+      document.getElementById("score-display").innerText = matchData.runs + " / " + matchData.wickets;
+      document.getElementById("overs-display").innerText = getOvers(matchData.balls);
+      document.getElementById("target-display").innerText = matchData.target ? matchData.target : "None";
+      updateWinPredictorUI();
+
+      if (isScorer && (matchData.matchEnded || (matchData.innings === 1 && (matchData.wickets >= 10 || matchData.balls >= matchData.maxOvers * 6)))) {
+        document.getElementById("controls").classList.add("hidden");
+      } else if (isScorer) {
+        document.getElementById("controls").classList.remove("hidden");
+      }
+
+      const activeBattingTeam = matchData.innings === 1 ? matchData.team1 : matchData.team2;
+      const activeBowlingTeam = matchData.innings === 1 ? matchData.team2 : matchData.team1;
+
+      let batHtml = "";
+      matchData.batters.forEach((b, i) => {
+        const active = (i === matchData.strikerIdx && !b.out) ? " *" : "";
+        const status = b.out ? ` <span class="how-out">(${b.howOut})</span>` : "";
+        const nameFormatted = formatPlayerName(b.name, activeBattingTeam);
+        batHtml += `<tr>
+          <td>${nameFormatted}${active}${status}</td>
+          <td><b>${b.runs}</b></td>
+          <td>${b.balls}</td>
+          <td>${b.fours || 0}</td>
+          <td>${b.sixes || 0}</td>
+          <td>${getSR(b.runs, b.balls)}</td>
+        </tr>`;
+      });
+      document.getElementById("batting-tbody").innerHTML = batHtml;
+
+      let bowlHtml = "";
+      matchData.bowlers.forEach((bw) => {
+        const nameFormatted = formatPlayerName(bw.name, activeBowlingTeam);
+        bowlHtml += `<tr>
+          <td>${nameFormatted}</td>
+          <td>${getOvers(bw.balls)}</td>
+          <td>${bw.maidens || 0}</td>
+          <td>${bw.runs}</td>
+          <td><b>${bw.wickets}</b></td>
+          <td>${getEcon(bw.runs, bw.balls)}</td>
+        </tr>`;
+      });
+      document.getElementById("bowling-tbody").innerHTML = bowlHtml;
+
+      document.getElementById("fielding-tbody").innerHTML = buildFieldingRows(matchData.fielders, activeBowlingTeam);
+    }
+
+    function renderSummaryScorecard() {
+      document.getElementById("match-screen").classList.add("hidden");
+      document.getElementById("innings-break-page").classList.add("hidden");
+      document.getElementById("match-over-page").classList.remove("hidden");
+      document.getElementById("match-result-text").innerText = matchData.resultText;
+      updateWinPredictorUI();
+
+      if (matchData.inng1Data) {
+        document.getElementById("summary-inng1-title").innerText = `${matchData.team1.name} - 1st Innings`;
+        document.getElementById("summary-inng1-score").innerText = `${matchData.inng1Data.runs} / ${matchData.inng1Data.wickets} (${getOvers(matchData.inng1Data.balls)} Overs)`;
+        
+        let b1Html = "";
+        matchData.inng1Data.batters.forEach(b => {
+          const status = b.out ? ` <span class="how-out">(${b.howOut})</span>` : ' <span class="how-out">(not out)</span>';
+          const nameFormatted = formatPlayerName(b.name, matchData.team1);
+          b1Html += `<tr><td>${nameFormatted}${status}</td><td><b>${b.runs}</b></td><td>${b.balls}</td><td>${b.fours || 0}</td><td>${b.sixes || 0}</td><td>${getSR(b.runs, b.balls)}</td></tr>`;
+        });
+        document.getElementById("summary-inng1-batting").innerHTML = b1Html;
+
+        let bw1Html = "";
+        matchData.inng1Data.bowlers.forEach(bw => {
+          const nameFormatted = formatPlayerName(bw.name, matchData.team2);
+          bw1Html += `<tr><td>${nameFormatted}</td><td>${getOvers(bw.balls)}</td><td>${bw.maidens || 0}</td><td>${bw.runs}</td><td><b>${bw.wickets}</b></td><td>${getEcon(bw.runs, bw.balls)}</td></tr>`;
+        });
+        document.getElementById("summary-inng1-bowling").innerHTML = bw1Html;
+
+        document.getElementById("summary-inng1-fielding").innerHTML = buildFieldingRows(matchData.inng1Data.fielders, matchData.team2);
+      }
+
+      document.getElementById("summary-inng2-title").innerText = `${matchData.team2.name} - 2nd Innings`;
+      document.getElementById("summary-inng2-score").innerText = `${matchData.runs} / ${matchData.wickets} (${getOvers(matchData.balls)} Overs)`;
+
+      let b2Html = "";
+      matchData.batters.forEach(b => {
+        const status = b.out ? ` <span class="how-out">(${b.howOut})</span>` : ' <span class="how-out">(not out)</span>';
+        const nameFormatted = formatPlayerName(b.name, matchData.team2);
+        b2Html += `<tr><td>${nameFormatted}${status}</td><td><b>${b.runs}</b></td><td>${b.balls}</td><td>${b.fours || 0}</td><td>${b.sixes || 0}</td><td>${getSR(b.runs, b.balls)}</td></tr>`;
+      });
+      document.getElementById("summary-inng2-batting").innerHTML = b2Html;
+
+      let bw2Html = "";
+      matchData.bowlers.forEach(bw => {
+        const nameFormatted = formatPlayerName(bw.name, matchData.team1);
+        bw2Html += `<tr><td>${nameFormatted}</td><td>${getOvers(bw.balls)}</td><td>${bw.maidens || 0}</td><td>${bw.runs}</td><td><b>${bw.wickets}</b></td><td>${getEcon(bw.runs, bw.balls)}</td></tr>`;
+      });
+      document.getElementById("summary-inng2-bowling").innerHTML = bw2Html;
+
+      document.getElementById("summary-inng2-fielding").innerHTML = buildFieldingRows(matchData.fielders, matchData.team1);
+    }
+
+    function addRuns(r) {
+      if (!isScorer || matchData.matchEnded) return;
+      let b = matchData.batters[matchData.strikerIdx];
+      let bw = matchData.bowlers[matchData.bowlerIdx];
+
+      if (b && !b.out) {
+        b.runs += r;
+        b.balls += 1;
+        if (r === 4) b.fours = (b.fours || 0) + 1;
+        if (r === 6) b.sixes = (b.sixes || 0) + 1;
+      }
+
+      if (bw) {
+        bw.runs += r;
+        bw.balls += 1;
+      }
+
+      matchData.runs += r;
+      matchData.balls += 1;
+      updateWinPredictorUI();
+
+      let overCompleted = (matchData.balls % 6 === 0 && matchData.balls > 0);
+
+      if (r % 2 !== 0 || overCompleted) {
+        let otherActiveIdx = matchData.batters.findIndex((bat, idx) => idx !== matchData.strikerIdx && !bat.out);
+        if (otherActiveIdx !== -1) {
+          matchData.strikerIdx = otherActiveIdx;
+        }
+      }
+
+      save();
+
+      if (overCompleted && !matchData.matchEnded) {
+        const nextBowlerName = prompt("Over complete! Enter next bowler name:", "");
+        if (nextBowlerName) {
+          const trimmedName = nextBowlerName.trim();
+          let existingIdx = matchData.bowlers.findIndex(item => item.name.toLowerCase() === trimmedName.toLowerCase());
+          if (existingIdx !== -1) {
+            matchData.bowlerIdx = existingIdx;
+          } else {
+            matchData.bowlers.push({
+              name: trimmedName,
+              balls: 0,
+              maidens: 0,
+              runs: 0,
+              wickets: 0
+            });
+            matchData.bowlerIdx = matchData.bowlers.length - 1;
+          }
+          save();
+        }
+      }
+    }
+
+    function addWicketPrompt() {
+      if (!isScorer || matchData.matchEnded) return;
+
+      let activeBatters = [];
+      matchData.batters.forEach((bat, idx) => {
+        if (!bat.out) {
+          activeBatters.push({ idx: idx, name: bat.name, isStriker: (idx === matchData.strikerIdx) });
+        }
+      });
+
+      if (activeBatters.length === 0) return;
+
+      let outBatterIdx = matchData.strikerIdx;
+      if (activeBatters.length > 1) {
+        let choicePrompt = `Which batsman is out?\n1. ${activeBatters[0].name} ${activeBatters[0].isStriker ? '(Striker)' : ''}\n2. ${activeBatters[1].name} ${activeBatters[1].isStriker ? '(Striker)' : ''}\nEnter 1 or 2:`;
+        let choice = prompt(choicePrompt, "1");
+        if (choice === "2") {
+          outBatterIdx = activeBatters[1].idx;
+        } else {
+          outBatterIdx = activeBatters[0].idx;
+        }
+      }
+      
+      const typeInput = prompt("Wicket Type? (Bowled, Caught, Run Out, Stumped, LBW)", "Bowled");
+      if (!typeInput) return;
+
+      const type = typeInput.trim().toLowerCase();
+      const currentBowler = matchData.bowlers[matchData.bowlerIdx] ? matchData.bowlers[matchData.bowlerIdx].name : "Bowler";
+
+      let dismissalDesc = "";
+
+      if (type.includes("bowled")) {
+        dismissalDesc = `b ${currentBowler}`;
+      } else if (type.includes("caught")) {
+        const catcher = prompt("Enter fielder/catcher name:", "");
+        if (catcher && catcher.trim()) {
+          recordFielderStat(catcher.trim(), "catches");
+          dismissalDesc = `c ${catcher.trim()} b ${currentBowler}`;
+        } else {
+          dismissalDesc = `c & b ${currentBowler}`;
+        }
+      } else if (type.includes("stump")) {
+        const keeper = prompt("Enter wicketkeeper name:", "");
+        if (keeper && keeper.trim()) {
+          recordFielderStat(keeper.trim(), "stumpings");
+          dismissalDesc = `st ${keeper.trim()} b ${currentBowler}`;
+        } else {
+          dismissalDesc = `st b ${currentBowler}`;
+        }
+      } else if (type.includes("lbw")) {
+        dismissalDesc = `lbw b ${currentBowler}`;
+      } else if (type.includes("run out")) {
+        const fielder = prompt("Enter fielder name for run out:", "");
+        if (fielder && fielder.trim()) {
+          recordFielderStat(fielder.trim(), "runOuts");
+          dismissalDesc = `run out (${fielder.trim()})`;
+        } else {
+          dismissalDesc = `run out`;
+        }
+      } else {
+        dismissalDesc = `${typeInput} b ${currentBowler}`;
+      }
+
+      let b = matchData.batters[outBatterIdx];
+      let bw = matchData.bowlers[matchData.bowlerIdx];
+
+      if (b && !b.out) {
+        b.balls += 1;
+        b.out = true;
+        b.howOut = dismissalDesc;
+      }
+      
+      if (bw && !type.includes("run out")) {
+        bw.wickets += 1;
+      }
+      if (bw) {
+        bw.balls += 1;
+      }
+
+      matchData.wickets += 1;
+      matchData.balls += 1;
+      updateWinPredictorUI();
+
+      let overCompleted = (matchData.balls % 6 === 0 && matchData.balls > 0);
+
+      if (matchData.wickets < 10) {
+        const newBatterName = prompt("Enter new batsman name:", `Batter ${matchData.batters.length + 1}`);
+        if (newBatterName) {
+          matchData.batters.push({
+            name: newBatterName.trim(),
+            runs: 0,
+            balls: 0,
+            fours: 0,
+            sixes: 0,
+            out: false,
+            howOut: ""
+          });
+          matchData.strikerIdx = matchData.batters.length - 1;
+        }
+      }
+
+      save();
+
+      if (overCompleted && !matchData.matchEnded) {
+        const nextBowlerName = prompt("Over complete! Enter next bowler name:", "");
+        if (nextBowlerName) {
+          const trimmedName = nextBowlerName.trim();
+          let existingIdx = matchData.bowlers.findIndex(item => item.name.toLowerCase() === trimmedName.toLowerCase());
+          if (existingIdx !== -1) {
+            matchData.bowlerIdx = existingIdx;
+          } else {
+            matchData.bowlers.push({
+              name: trimmedName,
+              balls: 0,
+              maidens: 0,
+              runs: 0,
+              wickets: 0
+            });
+            matchData.bowlerIdx = matchData.bowlers.length - 1;
+          }
+          save();
+        }
+      }
+    }
+
+    function addExtra() {
+      if (!isScorer || matchData.matchEnded) return;
+      let bw = matchData.bowlers[matchData.bowlerIdx];
+      matchData.runs += 1;
+      if (bw) bw.runs += 1;
+      updateWinPredictorUI();
+      save();
+    }
+
+    function save() {
+      if (!matchCode) return;
+      db.ref("matches/" + matchCode).set(matchData).catch((err) => {
+        alert("Failed to save score: " + err.message);
+      });
+    }
+  </script>
+
+</body>
+</html>
